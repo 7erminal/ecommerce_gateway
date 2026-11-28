@@ -46,7 +46,8 @@ func (c *Client) SendRequest() (*http.Response, error) {
 		}
 	}
 
-	beegoRequest.Debug(true)
+	// Request dumps can contain credentials and body data.
+	beegoRequest.Debug(false)
 
 	res, err := beegoRequest.Response()
 	if err != nil {

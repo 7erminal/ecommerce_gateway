@@ -557,7 +557,6 @@ func (c *SystemController) GetAllCountries() {
 	var isSuccess bool = false
 
 	if token[0] == "Bearer" {
-		logs.Info("Token is ", token[1])
 		verifyToken := functions.VerifyToken(&c.Controller, token[1])
 
 		if verifyToken.StatusCode == 200 {

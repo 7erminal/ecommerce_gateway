@@ -670,8 +670,6 @@ func RemoveRolePermission(c *beego.Controller, role string, permission string, a
 func GetInvite(c *beego.Controller, token string) (resp responses.UserInviteResponseDTO) {
 	host, _ := beego.AppConfig.String("customerBaseUrl")
 
-	logs.Info("Getting user token ", token)
-
 	request := api.NewRequest(
 		host,
 		"/v1/users/user-invite/"+token,
@@ -947,8 +945,6 @@ func UpdateUserInvite(c *beego.Controller, id string, status string) (resp respo
 
 func LogOut(c *beego.Controller, userToken string) (resp responses.UserOriResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("token", userToken)
 
 	request := api.NewRequest(
 		host,
