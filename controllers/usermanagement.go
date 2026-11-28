@@ -641,7 +641,6 @@ func (c *UserManagementController) GetUsersUnderBranch() {
 	var isSuccess bool = false
 	logs.Info("Token name is ", token[0])
 	if token[0] == "Bearer" {
-		logs.Info("Token is ", token[1])
 		verifyToken := functions.VerifyToken(&c.Controller, token[1])
 
 		if verifyToken.StatusCode == 200 {
@@ -787,7 +786,6 @@ func (c *UserManagementController) InviteUserReg() {
 	token := strings.Split(authorization, " ")
 	var isSuccess bool = false
 	if token[0] == "Bearer" {
-		logs.Info("Token is ", token[1])
 		verifyToken := functions.VerifyToken(&c.Controller, token[1])
 
 		if verifyToken.StatusCode == 200 {
@@ -1749,7 +1747,6 @@ func (c *UserManagementController) GetUserInvite() {
 	token := strings.Split(authorization, " ")
 	var isSuccess bool = false
 	if token[0] == "Bearer" {
-		logs.Info("Token is ", token[1])
 		verifyToken := functions.VerifyToken(&c.Controller, token[1])
 
 		if verifyToken.StatusCode == 200 {

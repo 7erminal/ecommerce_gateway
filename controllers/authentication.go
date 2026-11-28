@@ -142,8 +142,6 @@ func (c *AuthenticationController) SignIn() {
 	var v requests.SignIn
 	json.Unmarshal(c.Ctx.Input.RequestBody, &v)
 
-	logs.Info("Received ", v.Password, v.Email)
-
 	loginResp := functions.SignInRequest(&c.Controller, v)
 
 	// var data models.UserGateway
@@ -208,8 +206,6 @@ func (c *AuthenticationController) ChangePassword() {
 
 	var v requests.ChangePassword
 	json.Unmarshal(c.Ctx.Input.RequestBody, &v)
-
-	logs.Info("Received ", v.OldPassword, v.NewPassword)
 
 	idStr := userData.UserID
 

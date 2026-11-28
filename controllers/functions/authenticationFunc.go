@@ -4,7 +4,6 @@ import (
 	"AMC_gateway/api"
 	"AMC_gateway/structs/requests"
 	"AMC_gateway/structs/responses"
-	"bytes"
 	"encoding/json"
 	"io"
 
@@ -14,9 +13,6 @@ import (
 
 func SignInRequest(c *beego.Controller, req requests.SignIn) (resp responses.LoginTokenResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("Sending email ", req.Email)
-	logs.Info("Sending password ", req.Password)
 
 	request := api.NewRequest(
 		host,
@@ -40,12 +36,6 @@ func SignInRequest(c *beego.Controller, req requests.SignIn) (resp responses.Log
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.LoginTokenResponseDTO
 	json.Unmarshal(read, &data)
@@ -56,9 +46,6 @@ func SignInRequest(c *beego.Controller, req requests.SignIn) (resp responses.Log
 
 func ChangePassword(c *beego.Controller, userid string, req requests.ChangePassword) (resp responses.StringOriResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("Sending old password ", req.OldPassword)
-	logs.Info("Sending new password ", req.NewPassword)
 
 	request := api.NewRequest(
 		host,
@@ -82,12 +69,6 @@ func ChangePassword(c *beego.Controller, userid string, req requests.ChangePassw
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.StringOriResponseDTO
 	json.Unmarshal(read, &data)
@@ -98,8 +79,6 @@ func ChangePassword(c *beego.Controller, userid string, req requests.ChangePassw
 
 func VerifyToken(c *beego.Controller, token string) (resp responses.VerifyTokenOriResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("About to verify token ", token)
 
 	request := api.NewRequest(
 		host,
@@ -128,12 +107,6 @@ func VerifyToken(c *beego.Controller, token string) (resp responses.VerifyTokenO
 	// } else {
 	// 	logs.Info("Raw response received is \n", prettyJSON.String())
 	// }
-	rjson, err := json.Marshal(read)
-	if err != nil {
-		logs.Error("Error marshalling user to JSON: ", err.Error())
-	} else {
-		logs.Info("Raw response received is \n", string(rjson))
-	}
 	// data := map[string]interface{}{}
 	var data responses.VerifyTokenOriResponseDTO
 	json.Unmarshal(read, &data)
@@ -144,8 +117,6 @@ func VerifyToken(c *beego.Controller, token string) (resp responses.VerifyTokenO
 
 func VerifyTokenNew(token string) (resp responses.VerifyTokenOriResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("About to verify token ", token)
 
 	request := api.NewRequest(
 		host,
@@ -179,8 +150,6 @@ func VerifyTokenNew(token string) (resp responses.VerifyTokenOriResponseDTO) {
 func VerifyCustomerToken(token string) (resp responses.CustomerResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
 
-	logs.Info("About to verify token ", token)
-
 	request := api.NewRequest(
 		host,
 		"/v1/auth/customer-token/verify",
@@ -202,12 +171,6 @@ func VerifyCustomerToken(token string) (resp responses.CustomerResponseDTO) {
 		// c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.CustomerResponseDTO
 	json.Unmarshal(read, &data)
@@ -217,8 +180,6 @@ func VerifyCustomerToken(token string) (resp responses.CustomerResponseDTO) {
 
 func RegistrationRequest(c *beego.Controller, req requests.RegisterUser) (resp responses.UserResponseDTO) {
 	host, _ := beego.AppConfig.String("customerBaseUrl")
-
-	logs.Info("Sending email ", req.Email)
 
 	request := api.NewRequest(
 		host,
@@ -250,12 +211,6 @@ func RegistrationRequest(c *beego.Controller, req requests.RegisterUser) (resp r
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.UserResponseDTO
 	json.Unmarshal(read, &data)
@@ -278,8 +233,6 @@ func RegistrationRequest(c *beego.Controller, req requests.RegisterUser) (resp r
 func VerifyInviteToken(c *beego.Controller, token string) (resp responses.InviteDecodeResponseDTO) {
 	host, _ := beego.AppConfig.String("customerBaseUrl")
 
-	logs.Info("About to verify token ", token)
-
 	request := api.NewRequest(
 		host,
 		"/v1/users/verify-invite",
@@ -301,12 +254,6 @@ func VerifyInviteToken(c *beego.Controller, token string) (resp responses.Invite
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.InviteDecodeResponseDTO
 	json.Unmarshal(read, &data)
@@ -317,8 +264,6 @@ func VerifyInviteToken(c *beego.Controller, token string) (resp responses.Invite
 
 func RefreshAccessToken(c *beego.Controller, token string) (resp responses.LoginTokenResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("About to refresh access token ", token)
 
 	request := api.NewRequest(
 		host,
@@ -342,12 +287,6 @@ func RefreshAccessToken(c *beego.Controller, token string) (resp responses.Login
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.LoginTokenResponseDTO
 	json.Unmarshal(read, &data)
@@ -358,9 +297,6 @@ func RefreshAccessToken(c *beego.Controller, token string) (resp responses.Login
 
 func CustomerLogin(c *beego.Controller, req requests.SignIn) (resp responses.LoginTokenResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("Sending email ", req.Email)
-	logs.Info("Sending password ", req.Password)
 
 	request := api.NewRequest(
 		host,
@@ -384,12 +320,6 @@ func CustomerLogin(c *beego.Controller, req requests.SignIn) (resp responses.Log
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.LoginTokenResponseDTO
 	json.Unmarshal(read, &data)
@@ -400,8 +330,6 @@ func CustomerLogin(c *beego.Controller, req requests.SignIn) (resp responses.Log
 
 func RefreshCustomerAccessToken(c *beego.Controller, token string) (resp responses.LoginTokenResponseDTO) {
 	host, _ := beego.AppConfig.String("authenticationBaseUrl")
-
-	logs.Info("About to refresh access token ", token)
 
 	request := api.NewRequest(
 		host,
@@ -425,12 +353,6 @@ func RefreshCustomerAccessToken(c *beego.Controller, token string) (resp respons
 		c.Data["json"] = err.Error()
 	}
 
-	var prettyJSON bytes.Buffer
-	if err := json.Indent(&prettyJSON, read, "", "  "); err != nil {
-		logs.Info("Raw response received is ", string(read))
-	} else {
-		logs.Info("Raw response received is \n", prettyJSON.String())
-	}
 	// data := map[string]interface{}{}
 	var data responses.LoginTokenResponseDTO
 	json.Unmarshal(read, &data)
